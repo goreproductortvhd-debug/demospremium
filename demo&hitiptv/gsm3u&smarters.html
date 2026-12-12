@@ -1,131 +1,498 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador Demos M3U/Smarters</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #f4f4f9;
-            margin: 0;
-        }
-        .btn-generar {
-            padding: 12px 24px;
-            font-size: 16px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        .btn-generar:hover {
-            background-color: #0056b3;
-        }
-        .texto-contenedor {
-            margin-top: 20px;
-            font-size: 16px;
-            color: #333;
-            max-width: 600px;
-            text-align: justify;
-        }
-        .oculto {
-            display: none !important;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-content {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            width: 90%;
-            max-width: 500px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            text-align: right;
-        }
-        .modal-content textarea {
-            width: 100%;
-            height: 150px;
-            margin-top: 10px;
-            padding: 10px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            resize: none;
-        }
-        .btn-cerrar {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .btn-cerrar:hover {
-            background-color: #bd2130;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>TVFlixHD - Accesos IPTV M3U / Smarters</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #131a2a;
+      --card-border: #23304d;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --code-bg: #070a11;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 20px auto;
+    }
+
+    .header-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-box h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .header-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 380px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toggle-btn:hover {
+      background: linear-gradient(135deg, var(--primary-hover), #1e40af);
+      transform: translateY(-1px);
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.98);
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, #475569, #334155);
+      box-shadow: 0 4px 14px rgba(71, 85, 105, 0.4);
+    }
+
+    .hidden-content {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .hidden-content.is-visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .sub-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #34d399;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .field-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .field-info {
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .field-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .field-value a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .field-value a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #ffffff;
+      background-color: #2563eb;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-small:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-copy {
+      background-color: var(--accent);
+    }
+
+    .btn-copy:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-copy.copied {
+      background-color: #64748b;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+  </style>
 </head>
 <body>
-    <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #121212;
-        }
 
-        .contenedor-imagen {
-            width: 100%;
-            max-width: 800px; /* Controla el tamaño máximo en pantallas grandes */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            overflow: hidden;
-        }
+  <main class="container">
+  <h2><img src="https://goreproductortvhd-debug.github.io/demospremium/demo&hitiptv/photo_2026-12-01_02-14-53.jpg" width="174" height="135" alt="1"></h2>
+    <section class="header-box">
+      <h1>Contenido Exclusivo DEMO IPTV M3U/SMARTES</h1>
+      <p>Presiona el botón inferior para revelar o volver a ocultar los enlaces, credenciales y reproductores recomendados.</p>
+      <button type="button" id="toggleIptvBtn" class="toggle-btn" aria-expanded="false" aria-controls="iptvSecretPanel">
+        Generar IPTV M3U/SMARTES
+      </button>
+    </section>
 
-        .imagen-responsiva {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-    </style>
-</head>
-<body>
+    <div id="iptvSecretPanel" class="hidden-content" aria-hidden="true">
 
-    <div class="contenedor-imagen">
-        <!-- Reemplaza "tu_imagen.png" por la ruta o enlace real de tu imagen -->
-        <img src="https://goreproductortvhd-debug.github.io/demospremium/demo&hitiptv/photo_2026-12-01_02-14-53.jpg" alt="Demos Hit IPTV/Smarters" class="imagen-responsiva">
+      <!-- Nuestra Aplicación -->
+      <article class="card">
+        <h2 class="card-title">Nuestra Aplicación 😉</h2>
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Enlace Oficial</span>
+            <span class="field-value" id="val-app"><a href="https://miniurl.cl/tvflixhdoficial" target="_blank" rel="noopener noreferrer">https://miniurl.cl/tvflixhdoficial</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/tvflixhdoficial" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/tvflixhdoficial">Copiar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cuenta IPTV M3U Smarters 1 -->
+      <article class="card">
+        <h2 class="card-title">CUENTA IPTV M3U 😉 SMARTERS</h2>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Lista M3U Plus</span>
+            <span class="field-value">http://dezplay.online:80/get.php?username=985892557LH&amp;password=85892557IBK&amp;type=m3u_plus</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="http://dezplay.online:80/get.php?username=985892557LH&password=85892557IBK&type=m3u_plus">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">URL / Portal</span>
+            <span class="field-value">http://dezplay.online:80/</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="http://dezplay.online:80/">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Username</span>
+            <span class="field-value">985892557LH</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="985892557LH">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Password</span>
+            <span class="field-value">85892557IBK</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="85892557IBK">Copiar</button>
+          </div>
+        </div>
+
+        <h3 class="sub-title">REPRODUCTORES SUGERIDOS 😉</h3>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">XP IPTV Player</span>
+            <span class="field-value"><a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/xpiptvplayer</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/xpiptvplayer">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Smarters Pro Player</span>
+            <span class="field-value"><a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/smarterproplayer</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/smarterproplayer">Copiar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cuenta Smarters M3U 2 -->
+      <article class="card">
+        <h2 class="card-title">CUENTA SMARTERS 😉 M3U</h2>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">URL / Portal</span>
+            <span class="field-value">http://khx88.com:80/</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="http://khx88.com:80/">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Username</span>
+            <span class="field-value">0YxsTZI</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="0YxsTZI">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Password</span>
+            <span class="field-value">dwiNzsx</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="dwiNzsx">Copiar</button>
+          </div>
+        </div>
+
+        <h3 class="sub-title">REPRODUCTORES SUGERIDOS 😉</h3>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">XP IPTV Player</span>
+            <span class="field-value"><a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/xpiptvplayer</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/xpiptvplayer">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Smarters Pro Player</span>
+            <span class="field-value"><a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/smarterproplayer</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/smarterproplayer">Copiar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Listas Demos Oficial TVFlixHD -->
+      <article class="card">
+        <h2 class="card-title">LISTAS DEMOS OFICIAL TVFLIXHD 😉</h2>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">Enlace M3U Demo</span>
+            <span class="field-value">http://iptvflixhd.atwebpages.com:80/M7o0zI?get.php=&amp;username=tvxhd2026_01Nf53&amp;password=Brisa_Gicel36Hg14&amp;type=m3u</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-small btn-copy" data-copy="http://iptvflixhd.atwebpages.com:80/M7o0zI?get.php=&username=tvxhd2026_01Nf53&password=Brisa_Gicel36Hg14&type=m3u">Copiar</button>
+          </div>
+        </div>
+
+        <h3 class="sub-title">REPRODUCTOR SUGERIDO 😉</h3>
+
+        <div class="field-row">
+          <div class="field-info">
+            <span class="field-label">IPTV Player</span>
+            <span class="field-value"><a href="https://miniurl.cl/iptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/iptvplayer</a></span>
+          </div>
+          <div class="actions">
+            <a href="https://miniurl.cl/iptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
+            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/iptvplayer">Copiar</button>
+          </div>
+        </div>
+      </article>
+
+      <p class="footer-note">Toca cualquier botón "Copiar" para guardar el enlace o credencial en tu portapapeles.</p>
     </div>
+  </main>
 
-    <button class="btn-generar" id="btnGenerar">Generar</button>
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById("toggleIptvBtn");
+      var secretPanel = document.getElementById("iptvSecretPanel");
 
-    <div class="texto-contenedor" id="textoOriginal">
-       DEMO IPTV M3U/SMARTES
-    </div>
-<p>&nbsp;</p>
-  </div>
-<script language="JavaScript"> 
+      if (toggleBtn && secretPanel) {
+        toggleBtn.addEventListener("click", function () {
+          var isVisible = secretPanel.classList.toggle("is-visible");
+          toggleBtn.setAttribute("aria-expanded", isVisible ? "true" : "false");
+          secretPanel.setAttribute("aria-hidden", isVisible ? "false" : "true");
+
+          if (isVisible) {
+            toggleBtn.textContent = "Regresar Inicio";
+            toggleBtn.classList.add("active");
+          } else {
+            toggleBtn.textContent = "Ver Enlaces Ocultos IPTV M3U/SMARTES";
+            toggleBtn.classList.remove("active");
+          }
+        });
+      }
+
+      function fallbackCopy(text, btn) {
+        var textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.top = "-9999px";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand("copy");
+          showCopiedFeedback(btn);
+        } catch (err) {
+          alert("No se pudo copiar automáticamente. Selecciona el texto manualmente.");
+        }
+        document.body.removeChild(textArea);
+      }
+
+      function showCopiedFeedback(btn) {
+        var originalText = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = originalText;
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+
+      var copyButtons = document.querySelectorAll(".btn-copy");
+      for (var i = 0; i < copyButtons.length; i++) {
+        copyButtons[i].addEventListener("click", function () {
+          var btn = this;
+          var textToCopy = btn.getAttribute("data-copy");
+          if (!textToCopy) return;
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(textToCopy).then(function () {
+              showCopiedFeedback(btn);
+            }).catch(function () {
+              fallbackCopy(textToCopy, btn);
+            });
+          } else {
+            fallbackCopy(textToCopy, btn);
+          }
+        });
+      }
+    })();
+  </script>
+  <script language="JavaScript"> 
 function right(e) { 
 if (navigator.appName == 'Netscape' && (e.which == 3 || e.which == 2)){ 
 alert("Te eh complicado un poco la vida lo que se puede"); 
@@ -142,103 +509,5 @@ document.onmousedown=right;
 if (document.layers) window.captureEvents(Event.MOUSEDOWN); 
 window.onmousedown=right; 
 </script>
-    <div class="modal" id="ventanaModal">
-        <div class="modal-content">
-            <button class="btn-cerrar" id="btnCerrar">Cerrar</button>
-            <textarea id="textoModal" readonly>Son Demos No Para Usos Comercial
-Los Enlaces Son Supervisados
-Con Geolocalización
-Y Se Desactivan si hay Abusos
-
-
-
-DEMO IPTV M3U/SMARTES
-
-
-Nuestra Aplicación😉
-
-https://miniurl.cl/tvflixhdoficial
-
-
-
-CUENTA IPTV M3U😉SMARTERS
-
-http://dezplay.online:80/get.php?username=985892557LH&password=85892557IBK&type=m3u_plus
-
-http://dezplay.online:80/
-
-username=985892557LH
-
-password=85892557IBK
-
-
-
-REPRODUCTORES SUGERIDOS😉
-
-https://miniurl.cl/xpiptvplayer
-
-https://miniurl.cl/smarterproplayer
-
-
-
-CUENTA SMARTERS😉M3U
-
-
-http://khx88.com:80/
-
-username=0YxsTZI
-
-password=dwiNzsx
-
-
-
-REPRODUCTORES SUGERIDOS😉
-
-https://miniurl.cl/xpiptvplayer
-
-https://miniurl.cl/smarterproplayer
-
-
-
-LISTAS DEMOS OFICIAL TVFLIXHD😉
-
-
-http://iptvflixhd.atwebpages.com:80/M7o0zI?get.php=&username=tvxhd2026_01Nf53&password=Brisa_Gicel36Hg14&type=m3u
-
-
-
-REPRODUCTOR SUGERIDO😉
-
-https://miniurl.cl/iptvplayer
-
-
-
- </textarea>
-        </div>
-    </div>
-
-    <script>
-        const btnGenerar = document.getElementById('btnGenerar');
-        const btnCerrar = document.getElementById('btnCerrar');
-        const textoOriginal = document.getElementById('textoOriginal');
-        const ventanaModal = document.getElementById('ventanaModal');
-
-        btnGenerar.addEventListener('click', () => {
-            textoOriginal.classList.add('oculto');
-            ventanaModal.style.display = 'flex';
-        });
-
-        btnCerrar.addEventListener('click', () => {
-            ventanaModal.style.display = 'none';
-            textoOriginal.classList.remove('oculto');
-        });
-
-        window.addEventListener('click', (e) => {
-            if (e.target === ventanaModal) {
-                ventanaModal.style.display = 'none';
-                textoOriginal.classList.remove('oculto');
-            }
-        });
-    </script>
 </body>
 </html>
