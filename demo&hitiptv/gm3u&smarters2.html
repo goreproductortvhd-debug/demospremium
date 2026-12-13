@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Enlaces IPTV</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #10b981;
+            --border: #334155;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin: 0 0 20px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .btn-toggle {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-toggle:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-toggle:active {
+            transform: scale(0.98);
+        }
+
+        /* Estado oculto */
+        .hidden-panel {
+            display: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #38bdf8;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .info-row {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .info-row span {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .url-box {
+            background: #0f172a;
+            padding: 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            word-break: break-all;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+        }
+
+        .btn-copy {
+            background-color: #334155;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: #475569;
+        }
+
+        .btn-copy.copied {
+            background-color: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+   <h2><img src="https://goreproductortvhd-debug.github.io/demospremium/demo&hitiptv/photo_2026-12-01_02-14-53.jpg" width="174" height="135" alt="1"></h2>
+    <header>
+        <h1>🖥️ Demos Hit IPTV/Smarters</h1>
+        <p>Demos No Para Usos Comercial/Enlaces Supervisados/Con Geolocalización/Si hay Abusos Se Desactivan.</p>
+        <button id="toggleBtn" class="btn-toggle" onclick="toggleLinks()">
+            👁️ Generar Demos Hit IPTV/Smarters
+        </button>
+    </header>
+
+    <div id="linksContainer" class="hidden-panel">
+        <div class="grid" id="cardsGrid">
+            <!-- Las tarjetas se generan automáticamente desde el script de abajo -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Base de datos de tus listas IPTV (puedes agregar o editar fácilmente aquí)
+    const iptvList = [
+        {
+            id: 1,
+            created: "30/12/2025 02:05:12 p. m..",
+            expiration: "01/01/2027 10:50:54 a. m.",
+            active: "0",
+            max: "1",
+            url: "http://northlane.cc:80/get.php?username=5E58ZHB&password=4QRS96X&type=m3u"
+			
+        },
+        {
+            id: 2,
+            created: "28/05/2026 01:56:27 p. m.",
+            expiration: "01/03/2027 01:56:27 p. m.",
+            active: "0",
+            max: "1",
+            url: "http://wurdj.redamagn78.com/get.php?username=MAGCEBP1UG&password=MAGYV1QQLY&type=m3u"
+        },
+        {
+            id: 3,
+            created: "26/11/2026 01:32:04 a. m.",
+            expiration: "26/12/2026 02:59:59 a. m.",
+            active: "0",
+            max: "2",
+            url: "http://dezplay.online:80/get.php?username=985892557LH&password=85892557IBK&type=m3u"
+        },
+        {
+            id: 4,
+            created: "215/08/2025 12:03:17 p. m.",
+            expiration: "26/03/2027 01:22:20 a. m.",
+            active: "0",
+            max: "1",
+            url: "http://kavifryl.com:80/get.php?username=747397307355974&password=0311760311&type=m3u"
+        },
+        {
+            id: 5,
+            created: "06/01/2023 01:54:41 p. m.",
+            expiration: "08/01/2027 09:50:22 a. m.",
+            active: "0",
+            max: "1",
+            url: "http://dzcunuwf.lared4.com:80/get.php?username=HADJI23106&password=V5BGE7T&type=m3u"
+        },
+        {
+            id: 6,
+            created: "06/11/2026 04:07:16 p. m.",
+            expiration: "22/12/2026 02:59:59 a. m.",
+            active: "0",
+            max: "2",
+            url: "http://ltv.ddns.net:8080/get.php?username=NEO124&password=USER124&type=m3u"
+        },
+        {
+            id: 7,
+            created: "16/02/2026 08:51:28 p. m.",
+            expiration: "17/02/2027 08:51:27 p. m.",
+            active: "0",
+            max: "1",
+            url: "http://mg0633225.online:80/get.php?username=ZAHIIIIR&password=7SHJA24&type=m3u"
+        },
+        {
+            id: 8,
+            created: "01/11/2024 10:16:12 p. m..",
+            expiration: "03/12/2027 07:39:40 p. m.",
+            active: "0",
+            max: "1",
+            url: "http://adfmedya.space:80/get.php?username=HYMRF4E&password=UTEZ7C5&type=m3u"
+        },
+        {
+            id: 9,
+            created: "12/12/2026 07:40:37 a. m.",
+            expiration: "31/12/2030 11:59:59 p. m.",
+            active: "0",
+            max: "5",
+            url: "http://xflex.top:80/get.php?username=69081854&password=28884803&type=m3u"
+        }
+    ];
+
+    const grid = document.getElementById('cardsGrid');
+
+    // Renderizar las tarjetas dinámicamente
+    iptvList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div>
+                <div class="card-header">
+                    <span>彡★Hit IPTV ★彡</span>
+                    <span>#${item.id}</span>
+                </div>
+                <div class="info-row">⏰ Creado: <span>${item.created}</span></div>
+                <div class="info-row">📅 Expira: <span>${item.expiration}</span></div>
+                <div class="info-row">📶 Conexiones: <span>${item.active} / ${item.max}</span></div>
+                <div class="url-box" id="url-${item.id}">${item.url}</div>
+            </div>
+            <button class="btn-copy" onclick="copyUrl('${item.url}', this)">📋 Copiar Enlace M3U</button>
+        `;
+        grid.appendChild(card);
+    });
+
+    // Función para mostrar/ocultar el contenedor
+    function toggleLinks() {
+        const container = document.getElementById('linksContainer');
+        const btn = document.getElementById('toggleBtn');
+        
+        if (container.classList.contains('hidden-panel')) {
+            container.classList.remove('hidden-panel');
+            btn.innerHTML = '🙈 Regresar Inicio';
+        } else {
+            container.classList.add('hidden-panel');
+            btn.innerHTML = '👁️ Generar Demos Hit IPTV/Smarters';
+        }
+    }
+
+    // Función para copiar al portapapeles
+    function copyUrl(text, btnElement) {
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btnElement.innerHTML;
+            btnElement.innerHTML = '✅ ¡Enlace Copiado!';
+            btnElement.classList.add('copied');
+            
+            setTimeout(() => {
+                btnElement.innerHTML = originalText;
+                btnElement.classList.remove('copied');
+            }, 2000);
+        });
+    }
+</script>
+<script language="JavaScript"> 
+function right(e) { 
+if (navigator.appName == 'Netscape' && (e.which == 3 || e.which == 2)){ 
+alert("Te eh complicado un poco la vida lo que se puede"); 
+return false; 
+} 
+else if (navigator.appName == 'Microsoft Internet Explorer' && 
+(event.button == 2 || event.button == 3)) { 
+alert('No permitido'); 
+return false; 
+} 
+return true; 
+} 
+document.onmousedown=right; 
+if (document.layers) window.captureEvents(Event.MOUSEDOWN); 
+window.onmousedown=right; 
+</script>
+</body>
+</html>
