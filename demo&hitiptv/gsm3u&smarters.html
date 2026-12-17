@@ -1,24 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>TVFlixHD - Accesos IPTV M3U / Smarters</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPTV Especial Navideño - Enlace Aleatorio</title>
   <style>
-    :root {
-      --bg-color: #0b0f19;
-      --card-bg: #131a2a;
-      --card-border: #23304d;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --code-bg: #070a11;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,488 +12,368 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0b2e1b 0%, #164a2d 45%, #5c1218 100%);
+      color: #ffffff;
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      margin: 20px auto;
-    }
-
-    .header-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-    }
-
-    .header-box h1 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .header-box p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .toggle-btn {
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 380px;
-      padding: 14px 20px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--primary), #1d4ed8);
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .toggle-btn:hover {
-      background: linear-gradient(135deg, var(--primary-hover), #1e40af);
-      transform: translateY(-1px);
-    }
-
-    .toggle-btn:active {
-      transform: scale(0.98);
-    }
-
-    .toggle-btn.active {
-      background: linear-gradient(135deg, #475569, #334155);
-      box-shadow: 0 4px 14px rgba(71, 85, 105, 0.4);
-    }
-
-    .hidden-content {
-      display: none;
-      margin-top: 20px;
-      animation: fadeIn 0.3s ease-in-out;
-    }
-
-    .hidden-content.is-visible {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+      padding: 16px;
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      background: rgba(15, 25, 20, 0.92);
+      border: 2px solid #d4af37;
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
-    .card-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #60a5fa;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .sub-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #34d399;
-      margin-top: 14px;
-      margin-bottom: 8px;
-    }
-
-    .field-row {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: var(--code-bg);
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    @media (min-width: 540px) {
-      .field-row {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .field-info {
-      flex: 1;
-      min-width: 0;
-      word-break: break-all;
-    }
-
-    .field-label {
+    .christmas-art {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 16px auto;
       display: block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 2px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, #1d4d32, #0d2618);
+      padding: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
     }
 
-    .field-value {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.88rem;
-      color: #e2e8f0;
+    h1 {
+      font-size: 1.5rem;
+      color: #ffd700;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
     }
 
-    .field-value a {
-      color: #38bdf8;
-      text-decoration: none;
+    .subtitle {
+      font-size: 0.95rem;
+      color: #d0e2d6;
+      margin-bottom: 20px;
     }
 
-    .field-value a:hover {
-      text-decoration: underline;
+    .btn-primary {
+      background: linear-gradient(180deg, #d92638 0%, #a31523 100%);
+      color: #ffffff;
+      border: 2px solid #ffd700;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      max-width: 280px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 14px rgba(217, 38, 56, 0.45);
     }
 
-    .actions {
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .link-panel {
+      margin-top: 22px;
+      background: #12241b;
+      border: 1px solid #2e6f49;
+      border-radius: 12px;
+      padding: 16px;
+      transition: opacity 0.25s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: #a3d9b5;
+    }
+
+    .timer-badge {
+      background: #7a1620;
+      color: #ffd700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid #d4af37;
+    }
+
+    .copy-cell {
       display: flex;
       gap: 8px;
-      flex-shrink: 0;
+      align-items: stretch;
     }
 
-    .btn-small {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: none;
+    .link-input {
+      flex: 1;
+      background: #09130e;
+      color: #7ef9a9;
+      border: 1px solid #3c8c5e;
       border-radius: 8px;
-      cursor: pointer;
-      color: #ffffff;
-      background-color: #2563eb;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-small:hover {
-      background-color: #1d4ed8;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      width: 100%;
+      outline: none;
     }
 
     .btn-copy {
-      background-color: var(--accent);
+      background: #1e7e46;
+      color: #ffffff;
+      border: 1px solid #63d492;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
     }
 
     .btn-copy:hover {
-      background-color: var(--accent-hover);
+      background: #259955;
     }
 
     .btn-copy.copied {
-      background-color: #64748b;
+      background: #d4af37;
+      color: #0b2e1b;
+      border-color: #ffffff;
     }
 
-    .footer-note {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .progress-bar-wrap {
+      width: 100%;
+      height: 5px;
+      background: #09130e;
+      border-radius: 4px;
       margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ffd700, #d92638);
+      transition: width 0.25s linear;
+    }
+
+    @media (max-width: 440px) {
+      .copy-cell {
+        flex-direction: column;
+      }
+      .btn-copy {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
+  <main class="card">
+    <!-- Imagen navideña vectorial autocontenida (sin dependencias externas) -->
+    <svg class="christmas-art" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decoración Navideña IPTV">
+      <!-- Estrellas y copos de nieve -->
+      <circle cx="40" cy="30" r="2.5" fill="#ffffff" opacity="0.8" />
+      <circle cx="95" cy="20" r="2" fill="#ffd700" opacity="0.9" />
+      <circle cx="270" cy="25" r="2.5" fill="#ffffff" opacity="0.8" />
+      <circle cx="320" cy="45" r="2" fill="#ffd700" opacity="0.85" />
+      <circle cx="55" cy="95" r="2" fill="#ffffff" opacity="0.6" />
+      <circle cx="305" cy="110" r="2.5" fill="#ffffff" opacity="0.7" />
+      <circle cx="120" cy="65" r="1.8" fill="#ffffff" opacity="0.7" />
+      <circle cx="240" cy="70" r="1.8" fill="#ffffff" opacity="0.7" />
 
-  <main class="container">
-  <h2><img src="https://goreproductortvhd-debug.github.io/demospremium/demo&hitiptv/photo_2026-12-01_02-14-53.jpg" width="174" height="135" alt="1"></h2>
-    <section class="header-box">
-      <h1>Contenido Exclusivo DEMO IPTV M3U/SMARTES</h1>
-      <p>Presiona el botón inferior para revelar o volver a ocultar los enlaces, credenciales y reproductores recomendados.</p>
-      <button type="button" id="toggleIptvBtn" class="toggle-btn" aria-expanded="false" aria-controls="iptvSecretPanel">
-        Generar IPTV M3U/SMARTES
-      </button>
+      <!-- Suelo nevado -->
+      <ellipse cx="180" cy="176" rx="150" ry="12" fill="#e8f5ee" opacity="0.9" />
+
+      <!-- Tronco del árbol -->
+      <rect x="168" y="148" width="24" height="26" rx="3" fill="#5c3a21" />
+
+      <!-- Capas del árbol navideño -->
+      <polygon points="180,26 122,82 238,82" fill="#1b7a3d" />
+      <polygon points="180,55 106,118 254,118" fill="#156632" />
+      <polygon points="180,86 90,152 270,152" fill="#0f5227" />
+
+      <!-- Guirnaldas -->
+      <path d="M138 74 Q180 88 222 74" stroke="#ffd700" stroke-width="2.5" fill="none" stroke-dasharray="4 3" />
+      <path d="M120 110 Q180 128 240 110" stroke="#ffd700" stroke-width="2.5" fill="none" stroke-dasharray="4 3" />
+      <path d="M104 143 Q180 164 256 143" stroke="#ffd700" stroke-width="2.5" fill="none" stroke-dasharray="4 3" />
+
+      <!-- Esferas navideñas -->
+      <circle cx="155" cy="68" r="5" fill="#e62e3d" />
+      <circle cx="202" cy="72" r="5" fill="#ffd700" />
+      <circle cx="140" cy="105" r="5.5" fill="#38b6ff" />
+      <circle cx="182" cy="100" r="5.5" fill="#e62e3d" />
+      <circle cx="218" cy="107" r="5.5" fill="#ffd700" />
+      <circle cx="125" cy="140" r="6" fill="#ffd700" />
+      <circle cx="164" cy="136" r="6" fill="#e62e3d" />
+      <circle cx="200" cy="142" r="6" fill="#38b6ff" />
+      <circle cx="236" cy="138" r="6" fill="#e62e3d" />
+
+      <!-- Estrella superior -->
+      <polygon points="180,8 184,19 196,19 186,26 190,37 180,30 170,37 174,26 164,19 176,19" fill="#ffd700" />
+
+      <!-- Regalos junto al árbol -->
+      <rect x="115" y="156" width="24" height="18" rx="2" fill="#d92638" />
+      <rect x="125" y="156" width="4" height="18" fill="#ffd700" />
+      <rect x="115" y="163" width="24" height="4" fill="#ffd700" />
+
+      <rect x="218" y="158" width="22" height="16" rx="2" fill="#1e88e5" />
+      <rect x="227" y="158" width="4" height="16" fill="#ffffff" />
+      <rect x="218" y="164" width="22" height="4" fill="#ffffff" />
+    </svg>
+
+    <h1>Acceso Especial Navideño</h1>
+    <p class="subtitle">Presiona el botón para revelar un enlace aleatorio disponible. Funciona con Smarters y Similares</p>
+
+    <button id="btnToggleLink" class="btn-primary" type="button">Generar</button>
+
+    <section id="linkPanel" class="link-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <span id="linkLabel">Enlace asignado:</span>
+        <span class="timer-badge">Se oculta en <span id="countdownText">10</span>s</span>
+      </div>
+
+      <div class="copy-cell">
+        <input id="iptvLinkInput" class="link-input" type="text" readonly value="" aria-label="Enlace IPTV generado" />
+        <button id="btnCopyLink" class="btn-copy" type="button">Copiar enlace</button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
     </section>
-
-    <div id="iptvSecretPanel" class="hidden-content" aria-hidden="true">
-
-      <!-- Nuestra Aplicación -->
-      <article class="card">
-        <h2 class="card-title">Nuestra Aplicación 😉</h2>
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Enlace Oficial</span>
-            <span class="field-value" id="val-app"><a href="https://miniurl.cl/tvflixhdoficial" target="_blank" rel="noopener noreferrer">https://miniurl.cl/tvflixhdoficial</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/tvflixhdoficial" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/tvflixhdoficial">Copiar</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Cuenta IPTV M3U Smarters 1 -->
-      <article class="card">
-        <h2 class="card-title">CUENTA IPTV M3U 😉 SMARTERS</h2>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Lista M3U Plus</span>
-            <span class="field-value">http://line.fire-4k.cc:80/get.php?username=2503CA&password=2AD299&type=m3u_plus</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="http://line.fire-4k.cc:80/get.php?username=2503CA&password=2AD299&type=m3u_plus">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">URL / Portal</span>
-            <span class="field-value">http://line.fire-4k.cc:80//</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="http://line.fire-4k.cc:80/">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Username</span>
-            <span class="field-value">2503CA</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="2503CA">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Password</span>
-            <span class="field-value">2AD299</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="2AD299">Copiar</button>
-          </div>
-        </div>
-
-        <h3 class="sub-title">REPRODUCTORES SUGERIDOS 😉</h3>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">XP IPTV Player</span>
-            <span class="field-value"><a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/xpiptvplayer</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/xpiptvplayer">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Smarters Pro Player</span>
-            <span class="field-value"><a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/smarterproplayer</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/smarterproplayer">Copiar</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Cuenta Smarters M3U 2 -->
-      <article class="card">
-        <h2 class="card-title">CUENTA SMARTERS 😉 M3U</h2>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">URL / Portal</span>
-            <span class="field-value">http://ro-tv.top:80/</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="http://ro-tv.top:80/">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Username</span>
-            <span class="field-value">281990868299</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="281990868299">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Password</span>
-            <span class="field-value">146249761595</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="146249761595">Copiar</button>
-          </div>
-        </div>
-
-        <h3 class="sub-title">REPRODUCTORES SUGERIDOS 😉</h3>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">XP IPTV Player</span>
-            <span class="field-value"><a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/xpiptvplayer</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/xpiptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/xpiptvplayer">Copiar</button>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Smarters Pro Player</span>
-            <span class="field-value"><a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/smarterproplayer</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/smarterproplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/smarterproplayer">Copiar</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Listas Demos Oficial TVFlixHD -->
-      <article class="card">
-        <h2 class="card-title">LISTAS DEMOS OFICIAL TVFLIXHD 😉</h2>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">Enlace M3U Demo</span>
-            <span class="field-value">http://iptvflixhd.atwebpages.com/8FyL3p?get.php=&username=tvxhd2026_61Zc30&password=Abril_Eshtera71Ld25&type=m3u</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-small btn-copy" data-copy="http://iptvflixhd.atwebpages.com/8FyL3p?get.php=&username=tvxhd2026_61Zc30&password=Abril_Eshtera71Ld25&type=m3u">Copiar</button>
-          </div>
-        </div>
-
-        <h3 class="sub-title">REPRODUCTOR SUGERIDO 😉</h3>
-
-        <div class="field-row">
-          <div class="field-info">
-            <span class="field-label">IPTV Player</span>
-            <span class="field-value"><a href="https://miniurl.cl/iptvplayer" target="_blank" rel="noopener noreferrer">https://miniurl.cl/iptvplayer</a></span>
-          </div>
-          <div class="actions">
-            <a href="https://miniurl.cl/iptvplayer" target="_blank" rel="noopener noreferrer" class="btn-small">Abrir</a>
-            <button type="button" class="btn-small btn-copy" data-copy="https://miniurl.cl/iptvplayer">Copiar</button>
-          </div>
-        </div>
-      </article>
-
-      <p class="footer-note">Toca cualquier botón "Copiar" para guardar el enlace o credencial en tu portapapeles.</p>
-    </div>
   </main>
 
   <script>
-    (function () {
-      var toggleBtn = document.getElementById("toggleIptvBtn");
-      var secretPanel = document.getElementById("iptvSecretPanel");
+    document.addEventListener("DOMContentLoaded", function () {
+      const enlacesIPTV = ["http://superxlatino.com:8880 😉username=56985269601tch3 😉password=XdbnfgbGNfbe😉1", "http://superxlatino.com:8880 😉username=Libres852 😉password=76W3sT57vuzL😉2", "http://superxlatino.com:8880 😉username=claudio%40467 😉password=DRW9xbteVpVW😉3", "http://superxlatino.com:8880 😉username=arturomartinez 😉password=sFnCCHd4pW7H😉4", "http://superxlatino.com:8880 😉username= personal😉password= personal😉5", "http://superxlatino.com:8880 😉username= personal😉password= personal😉5", "http://superxlatino.com:8880 😉username=Isra2026roma 😉password=dN2GK5N6R8Pe😉7", "http://superxlatino.com:8880 😉username=BB2kjEsNvYRk 😉password=sQGBnUquh2Uh😉8", "http://superxlatino.com:8880 😉username=JJJ901%40 😉password=ymaFmEmKSY26Io😉9", "http://superxlatino.com:8880 😉username=09iptv02abcd 😉password=JVq8ESdBrzsK😉10", "http://superxlatino.com:8880 😉username=pedro%403743 😉password=KVwnJFQYHu6U😉11", "http://superxlatino.com:8880 😉username=56999656507C 😉password=nzFuBqbEuVBh😉12", "http://superxlatino.com:8880 😉username=JesusEsc 😉password=eHhAebyyS9Uy😉13", "http://superxlatino.com:8880 😉username=carlosconcha734 😉password=927393939339😉14", "http://superxlatino.com:8880 😉username=tftupusibi 😉password=MjV4uBMZSQfs😉15", "http://superxlatino.com:8880 😉username=Gx74846303 😉password=NQGwGPAkeMTE😉16", "http://superxlatino.com:8880 😉username=56992245639f 😉password=b2Fu89E9vpnF😉17", "http://superxlatino.com:8880 😉username=docdwmdn 😉password=RKzBWDRp8rvP😉18", "http://superxlatino.com:8880 😉username=avelino95916 😉password=stUeZByC9U6z😉19", "http://superxlatino.com:8880 😉username=Lalo 😉password=cbFQT9UVX9Py😉20", "http://superxlatino.com:8880 😉username=Saez24.rs 😉password=5ES5JzUhNpae😉21", "http://superxlatino.com:8880 😉username=Fernando%404868 😉password=29%4028Mn92%4083777😉22", "http://superxlatino.com:8880 😉username=choco%4045 😉password=8VfhzM2aJBmm😉23", "http://superxlatino.com:8880 😉username=maxplayzz8 😉password=4LygqDqwqfpT😉24", "http://superxlatino.com:8880 😉username=Ronibravotorres 😉password=5JLz7BS%4029390382😉25", "http://superxlatino.com:8880 😉username=romelio 😉password=6zKzDs4NfSyE😉26", "http://superxlatino.com:8880 😉username=Urrutia1026 😉password=t4awp5wk36GK😉27", "http://superxlatino.com:8880 😉username=QUINCHAVIL25😉password=ZCHq7xm3aX38😉28", "http://superxlatino.com:8880 😉username=Aarontv026😉password=YejMCUcnyJRS😉29", "http://superxlatino.com:8880 😉username=56973479612f😉password=Jd3hAKcAXsbY😉31", "http://superxlatino.com:8880 😉username=nwbduyxuft😉password=NUfBzDN39jUv😉31", "http://superxlatino.com:8880 😉username=wGcKFA9MnCK6😉password=2DcVzhJ85LNM😉32", "http://superxlatino.com:8880 😉username=R0s4barR4😉password=2zKAs79EGB3d😉33", "http://superxlatino.com:8880 😉username=VICTOR%401735v 😉password=RAZ9kkQMKzYA34😉", "http://superxlatino.com:8880 😉username=hyhybcsopu 😉password=UZYHD9ekDJtX😉35", "http://superxlatino.com:8880 😉username=JoseZ47 😉password=v3qcVNzXwfV4😉36", "http://superxlatino.com:8880 😉username=M%40tias1%21 😉password=fDzDexaFtgdG😉37", "http://superxlatino.com:8880 😉username=Prem222de99%40 😉password=BN97NCYKmXtM😉38", "http://superxlatino.com:8880 😉username=DEW422225%4098 😉password=7UMtkYVX7VX712fnAd😉39", "http://superxlatino.com:8880 😉username=Julio1953s 😉password=3YbFQcHmuxnx😉40", "http://superxlatino.com:8880 😉username=56981841807wspzero2 😉password=HXLVKTb7kT3r😉41", "http://superxlatino.com:8880 😉username=danielstyle90dys 😉password=dZW5P5YM6QCZ😉42", "http://superxlatino.com:8880 😉username=2WTeL82GuB2r 😉password=wL37gAMFzPhr😉43", "http://superxlatino.com:8880 😉username=promo405 😉password=7xBmSW3WzvEt😉44", "http://superxlatino.com:8880 😉username=zBcYqUYtSU8D 😉password=JZM9eN2ZqyNf😉45", "http://superxlatino.com:8880 😉username=56987711244 😉password=kGGmyjSZmRfg😉46", "http://fortv.cc:8080 😉username=8134061134 😉password=djgregas@gmail.com😉47", "http://fortv.cc:8080 😉username=dKKpg0 😉password=274746😉48", "http://fortv.cc:8080 😉username=jlcisis08@gmail.com😉password=kZPrPrbDXr😉49", "http://fortv.cc:8080 😉username=tmmycarlos@aol.com😉password=tmmycarlos@2024😉50", "http://premium.iptvzla.xyz:2082 😉username=JorgeDevia😉password=gKVJQaB29Y😉51", "http://31.43.191.125:8080 😉username=nnp9DLEuUULc😉password=NGMHfBurw8jJ😉52", "http://poseidon.neorpahe.top:8080 😉username=35173852759174😉password=dy7yfmfmynuv😉53", "http://lunarpro.click:8080 😉username=Bigzal😉password=QvbnND😉54", "http://lunarpro.click:8080 😉username=2055154557😉password=KxPJce5XvTah😉55", "http://tumejoracceso.is:8080 😉username=paty12😉password=202020😉56", "http://tumejoracceso.is:8080 😉username=RubenMunoz5😉password=ZQB7wdpsQsTW😉57", "http://tumejoracceso.is:8080 😉username=BibianaQ😉password=rd1yXRdm5A86😉58", "http://tumejoracceso.is:8080 😉username=Helenless2022😉password=sXP5jkXxYndg😉59", "http://tumejoracceso.is:8080 😉username=sebmar1606😉password=mar6040😉60", "http://tumejoracceso.is:8080 😉username=Juanarayasalinas😉password=5dp6cuCeV5kd😉61", "http://tumejoracceso.is:8080 😉username=Alvapati😉password=Iroquitv😉62", "http://tumejoracceso.is:8080 😉username=maldonadoluis😉password=frEbTPk9DN3L😉63", "http://tumejoracceso.is:8080 😉username=joseluisrodriguez1😉password=bz6bNdstDdTW😉64", "http://tumejoracceso.is:8080 😉username=mjofre49😉password=38992😉65"];
 
-      if (toggleBtn && secretPanel) {
-        toggleBtn.addEventListener("click", function () {
-          var isVisible = secretPanel.classList.toggle("is-visible");
-          toggleBtn.setAttribute("aria-expanded", isVisible ? "true" : "false");
-          secretPanel.setAttribute("aria-hidden", isVisible ? "false" : "true");
+      const btnToggle = document.getElementById("btnToggleLink");
+      const linkPanel = document.getElementById("linkPanel");
+      const linkInput = document.getElementById("iptvLinkInput");
+      const btnCopy = document.getElementById("btnCopyLink");
+      const countdownText = document.getElementById("countdownText");
+      const progressBar = document.getElementById("progressBar");
 
-          if (isVisible) {
-            toggleBtn.textContent = "Regresar Inicio";
-            toggleBtn.classList.add("active");
-          } else {
-            toggleBtn.textContent = "Generar IPTV M3U/SMARTES";
-            toggleBtn.classList.remove("active");
-          }
-        });
+      const AUTO_HIDE_SECONDS = 10;
+      let hideTimeout = null;
+      let countdownInterval = null;
+      let lastIndex = -1;
+
+      function clearTimers() {
+        if (hideTimeout) {
+          clearTimeout(hideTimeout);
+          hideTimeout = null;
+        }
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
       }
 
-      function fallbackCopy(text, btn) {
-        var textArea = document.createElement("textarea");
-        textArea.value = text;
-        textArea.style.position = "fixed";
-        textArea.style.top = "-9999px";
-        textArea.style.left = "-9999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
+      function hideLinkPanel() {
+        clearTimers();
+        linkPanel.classList.add("hidden");
+        linkInput.value = "";
+        btnToggle.textContent = "Generar";
+        btnCopy.textContent = "Copiar enlace";
+        btnCopy.classList.remove("copied");
+      }
+
+      function getRandomLink() {
+        if (enlacesIPTV.length === 0) return "";
+        if (enlacesIPTV.length === 1) return enlacesIPTV[0];
+        let randomIndex;
+        do {
+          randomIndex = Math.floor(Math.random() * enlacesIPTV.length);
+        } while (randomIndex === lastIndex);
+        lastIndex = randomIndex;
+        return enlacesIPTV[randomIndex];
+      }
+
+      function showRandomLink() {
+        clearTimers();
+
+        const selectedLink = getRandomLink();
+        linkInput.value = selectedLink;
+
+        btnCopy.textContent = "Copiar enlace";
+        btnCopy.classList.remove("copied");
+        btnToggle.textContent = "Generar";
+        linkPanel.classList.remove("hidden");
+
+        let remaining = AUTO_HIDE_SECONDS;
+        countdownText.textContent = remaining;
+        progressBar.style.width = "100%";
+
+        countdownInterval = setInterval(function () {
+          remaining -= 1;
+          if (remaining >= 0) {
+            countdownText.textContent = remaining;
+            const percent = (remaining / AUTO_HIDE_SECONDS) * 100;
+            progressBar.style.width = percent + "%";
+          }
+        }, 1000);
+
+        hideTimeout = setTimeout(function () {
+          hideLinkPanel();
+        }, AUTO_HIDE_SECONDS * 1000);
+      }
+
+      btnToggle.addEventListener("click", function () {
+        const isHidden = linkPanel.classList.contains("hidden");
+        if (isHidden) {
+          showRandomLink();
+        } else {
+          hideLinkPanel();
+        }
+      });
+
+      btnCopy.addEventListener("click", function () {
+        const textToCopy = linkInput.value;
+        if (!textToCopy) return;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(textToCopy).then(markAsCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      function fallbackCopy() {
+        linkInput.select();
+        linkInput.setSelectionRange(0, 99999);
         try {
           document.execCommand("copy");
-          showCopiedFeedback(btn);
+          markAsCopied();
         } catch (err) {
-          alert("No se pudo copiar automáticamente. Selecciona el texto manualmente.");
+          alert("No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.");
         }
-        document.body.removeChild(textArea);
       }
 
-      function showCopiedFeedback(btn) {
-        var originalText = btn.textContent;
-        btn.textContent = "¡Copiado!";
-        btn.classList.add("copied");
+      function markAsCopied() {
+        btnCopy.textContent = "¡Copiado!";
+        btnCopy.classList.add("copied");
         setTimeout(function () {
-          btn.textContent = originalText;
-          btn.classList.remove("copied");
-        }, 1600);
-      }
-
-      var copyButtons = document.querySelectorAll(".btn-copy");
-      for (var i = 0; i < copyButtons.length; i++) {
-        copyButtons[i].addEventListener("click", function () {
-          var btn = this;
-          var textToCopy = btn.getAttribute("data-copy");
-          if (!textToCopy) return;
-
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(textToCopy).then(function () {
-              showCopiedFeedback(btn);
-            }).catch(function () {
-              fallbackCopy(textToCopy, btn);
-            });
-          } else {
-            fallbackCopy(textToCopy, btn);
+          if (!linkPanel.classList.contains("hidden")) {
+            btnCopy.textContent = "Copiar enlace";
+            btnCopy.classList.remove("copied");
           }
-        });
+        }, 2000);
       }
-    })();
+    });
   </script>
-  <script language="JavaScript"> 
-function right(e) { 
-if (navigator.appName == 'Netscape' && (e.which == 3 || e.which == 2)){ 
-alert("Te eh complicado un poco la vida lo que se puede"); 
-return false; 
-} 
-else if (navigator.appName == 'Microsoft Internet Explorer' && 
-(event.button == 2 || event.button == 3)) { 
-alert('No permitido'); 
-return false; 
-} 
-return true; 
-} 
-document.onmousedown=right; 
-if (document.layers) window.captureEvents(Event.MOUSEDOWN); 
-window.onmousedown=right; 
-</script>
 </body>
 </html>
