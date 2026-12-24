@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Empresarial</title>
+<style>
+  :root {
+    --wa-teal: #075e54;
+    --wa-teal-dark: #054d44;
+    --wa-green: #25d366;
+    --wa-bg: #efeae2;
+    --wa-panel: #ffffff;
+    --wa-sidebar: #f0f2f5;
+    --wa-msg-out: #d9fdd3;
+    --wa-msg-in: #ffffff;
+    --wa-text: #111b21;
+    --wa-muted: #667781;
+    --wa-border: #d1d7db;
+    --wa-active: #e9edef;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: #dadbd3; height: 100vh; display: flex; justify-content: center; align-items: center; color: var(--wa-text); }
+  .app { width: 100%; max-width: 1200px; height: 96vh; background: var(--wa-panel); display: flex; box-shadow: 0 2px 10px rgba(0,0,0,0.15); border-radius: 6px; overflow: hidden; }
+  
+  /* Sidebar */
+  .sidebar { width: 340px; min-width: 280px; border-right: 1px solid var(--wa-border); display: flex; flex-direction: column; background: var(--wa-panel); }
+  .sidebar-header { background: var(--wa-teal); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .sidebar-header h2 { font-size: 16px; font-weight: 600; }
+  .status-badge { font-size: 11px; padding: 3px 8px; border-radius: 12px; background: rgba(255,255,255,0.2); }
+  
+  .toolbar { padding: 8px; background: var(--wa-sidebar); border-bottom: 1px solid var(--wa-border); display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { border: none; border-radius: 4px; padding: 6px 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: opacity 0.2s; }
+  .btn:hover { opacity: 0.9; }
+  .btn-primary { background: var(--wa-teal); color: #fff; }
+  .btn-green { background: #128c7e; color: #fff; }
+  .btn-outline { background: #fff; color: var(--wa-text); border: 1px solid var(--wa-border); }
+  
+  .search-box { padding: 8px; border-bottom: 1px solid var(--wa-border); background: #fff; }
+  .search-box input { width: 100%; padding: 7px 12px; border: 1px solid var(--wa-border); border-radius: 18px; font-size: 13px; outline: none; background: var(--wa-sidebar); }
+  
+  .chat-list { flex: 1; overflow-y: auto; }
+  .chat-item { padding: 12px 16px; border-bottom: 1px solid #f2f2f2; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.15s; }
+  .chat-item:hover { background: var(--wa-sidebar); }
+  .chat-item.active { background: var(--wa-active); }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: #dfe5e7; color: var(--wa-teal); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .chat-info { flex: 1; min-width: 0; }
+  .chat-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .chat-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-time { font-size: 11px; color: var(--wa-muted); }
+  .chat-preview { font-size: 13px; color: var(--wa-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Main Chat Area */
+  .main { flex: 1; display: flex; flex-direction: column; background: var(--wa-bg); position: relative; }
+  .chat-header { background: var(--wa-sidebar); padding: 10px 16px; border-bottom: 1px solid var(--wa-border); display: flex; justify-content: space-between; align-items: center; min-height: 60px; }
+  .chat-header-info { display: flex; align-items: center; gap: 12px; }
+  .chat-header-title { font-weight: 600; font-size: 15px; }
+  .chat-header-sub { font-size: 12px; color: var(--wa-muted); }
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+
+  .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 74%; padding: 8px 12px; border-radius: 8px; font-size: 14px; line-height: 1.4; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); word-wrap: break-word; }
+  .msg.out { align-self: flex-end; background: var(--wa-msg-out); border-top-right-radius: 0; }
+  .msg.in { align-self: flex-start; background: var(--wa-msg-in); border-top-left-radius: 0; }
+  .msg-sender { font-size: 11px; font-weight: 600; color: var(--wa-teal); margin-bottom: 4px; }
+  .msg-meta { font-size: 10px; color: var(--wa-muted); text-align: right; margin-top: 4px; display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+
+  /* Adjuntos multimedia por URL */
+  .msg-attachment { margin: 6px 0; border-radius: 6px; overflow: hidden; background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.08); }
+  .msg-attachment img { max-width: 100%; max-height: 280px; display: block; object-fit: contain; background: #fff; cursor: pointer; transition: opacity 0.15s; }
+  .msg-attachment img:hover { opacity: 0.92; }
+  .doc-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-decoration: none; color: var(--wa-text); cursor: pointer; }
+  .doc-card:hover { background: rgba(0,0,0,0.06); }
+  .doc-icon { font-size: 22px; flex-shrink: 0; }
+  .doc-info { min-width: 0; flex: 1; }
+  .doc-title { font-size: 13px; font-weight: 600; color: var(--wa-teal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc-source { font-size: 11px; color: var(--wa-muted); }
+
+  /* Barra de vista previa de adjunto antes de enviar */
+  .attachment-preview-bar { background: #e9edef; padding: 8px 16px; border-top: 1px solid var(--wa-border); display: none; justify-content: space-between; align-items: center; font-size: 12px; }
+  .attachment-preview-bar.active { display: flex; }
+
+  .composer { background: var(--wa-sidebar); padding: 10px 16px; display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--wa-border); }
+  .composer select { padding: 9px; border: 1px solid var(--wa-border); border-radius: 6px; font-size: 13px; background: #fff; outline: none; }
+  .composer input { flex: 1; padding: 10px 14px; border: 1px solid var(--wa-border); border-radius: 20px; font-size: 14px; outline: none; background: #fff; }
+  .btn-attach { background: #fff; color: var(--wa-teal); border: 1px solid var(--wa-border); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 17px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .btn-attach:hover { background: #f5f5f5; }
+  .btn-send { background: var(--wa-teal); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .empty-state { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--wa-muted); text-align: center; padding: 20px; }
+  .empty-state h3 { color: var(--wa-text); margin-bottom: 8px; }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; justify-content: center; align-items: center; z-index: 100; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: #fff; width: 92%; max-width: 440px; border-radius: 8px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+  .modal h3 { margin-bottom: 10px; font-size: 17px; color: var(--wa-teal); }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--wa-muted); }
+  .form-group input, .form-group select { width: 100%; padding: 8px 10px; border: 1px solid var(--wa-border); border-radius: 4px; font-size: 13px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .error-text { color: #d93025; font-size: 12px; margin-top: 6px; display: none; }
+
+  /* Visor Interno (Lightbox) con Zoom */
+  .lightbox-backdrop { position: fixed; inset: 0; background: rgba(11, 20, 26, 0.94); display: none; flex-direction: column; z-index: 200; }
+  .lightbox-backdrop.open { display: flex; }
+  .lightbox-header { background: #111b21; color: #e9edef; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222e35; gap: 12px; flex-wrap: wrap; }
+  .lightbox-title-wrap { min-width: 0; flex: 1; }
+  .lightbox-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lightbox-sub { font-size: 12px; color: #8696a0; }
+  .lightbox-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .zoom-controls { display: none; align-items: center; gap: 4px; background: #182229; padding: 3px 6px; border-radius: 6px; border: 1px solid #2a3942; }
+  .zoom-controls.active { display: inline-flex; }
+  .zoom-level-label { font-size: 12px; color: #e9edef; min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+  .btn-lb { background: #202c33; color: #e9edef; border: 1px solid #374248; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; user-select: none; }
+  .btn-lb:hover { background: #2a3942; }
+  .btn-lb-close { background: #d93025; border-color: #d93025; color: #fff; font-weight: bold; }
+  .lightbox-body { flex: 1; display: flex; justify-content: center; align-items: center; padding: 16px; overflow: hidden; position: relative; user-select: none; }
+  .lightbox-img-stage { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+  .lightbox-body img { max-width: 92%; max-height: 82vh; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 24px rgba(0,0,0,0.5); background: #fff; transform-origin: center center; transition: transform 0.12s ease-out; cursor: zoom-in; }
+  .lightbox-body img.zoomed { cursor: grab; transition: none; }
+  .lightbox-body img.dragging { cursor: grabbing; }
+  .lightbox-body iframe { width: 95%; height: 85vh; max-width: 1000px; border: none; border-radius: 6px; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.5); }
+  .lightbox-fallback { background: #202c33; color: #e9edef; padding: 24px; border-radius: 8px; text-align: center; max-width: 420px; }
+  .lightbox-fallback p { font-size: 13px; color: #aebac1; margin: 10px 0 16px; line-height: 1.45; }
+
+  .mobile-back { display: none; background: none; border: none; font-size: 18px; cursor: pointer; margin-right: 6px; color: var(--wa-teal); }
+
+  @media (max-width: 768px) {
+    .app { height: 100vh; border-radius: 0; }
+    .sidebar { width: 100%; }
+    .main { display: none; width: 100%; }
+    .app.chat-open .sidebar { display: none; }
+    .app.chat-open .main { display: flex; }
+    .mobile-back { display: inline-block; }
+    .lightbox-body iframe { width: 100%; height: 82vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- Panel Izquierdo -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>Chat Empresa</h2>
+      <span class="status-badge" id="syncStatus">Local / GitHub</span>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="openNewChatModal()">+ Nuevo Chat</button>
+      <button class="btn btn-green" onclick="exportJSON()" title="Descargar respaldo .json">⬇ Respaldo JSON</button>
+      <button class="btn btn-outline" onclick="triggerImportJSON()" title="Cargar archivo .json">⬆ Cargar JSON</button>
+      <button class="btn btn-outline" onclick="openConfigModal()" title="Conectar con respaldo.php">⚙ PHP</button>
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar cliente o teléfono..." oninput="renderChatList()">
+    </div>
+
+    <div class="chat-list" id="chatList"></div>
+  </div>
+
+  <!-- Panel Derecho -->
+  <div class="main">
+    <div class="chat-header" id="chatHeader" style="display:none;">
+      <div class="chat-header-info">
+        <button class="mobile-back" onclick="closeMobileChat()">←</button>
+        <div class="avatar" id="activeAvatar">C</div>
+        <div>
+          <div class="chat-header-title" id="activeName">Cliente</div>
+          <div class="chat-header-sub" id="activePhone">+52 ...</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="deleteActiveChat()">Eliminar chat</button>
+      </div>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>Panel de Atención Empresarial</h3>
+      <p>Selecciona un chat o crea uno nuevo.<br>Puedes enviar mensajes, previsualizar <b>imágenes (con zoom) o documentos</b> (Web, Google Drive o Dropbox) en el visor interno, exportar/importar JSON o sincronizar con <b>respaldo.php</b>.</p>
+    </div>
+
+    <div class="messages" id="messagesContainer" style="display:none;"></div>
+
+    <!-- Vista previa de URL adjunta -->
+    <div class="attachment-preview-bar" id="attachmentPreviewBar">
+      <span id="attachmentPreviewText">📎 Adjunto listo</span>
+      <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px;" onclick="clearPendingAttachment()">Quitar</button>
+    </div>
+
+    <form class="composer" id="composerForm" style="display:none;" onsubmit="sendMessage(event)">
+      <select id="senderRole" title="Quién envía el mensaje">
+        <option value="out">Empresa</option>
+        <option value="in">Cliente</option>
+      </select>
+      <button type="button" class="btn-attach" onclick="openAttachModal()" title="Adjuntar URL de imagen o documento (Web, Google Drive, Dropbox)">📎</button>
+      <input type="text" id="messageInput" placeholder="Escribe un mensaje o comentario..." autocomplete="off">
+      <button type="submit" class="btn-send" title="Enviar">➤</button>
+    </form>
+  </div>
+</div>
+
+<!-- Visor Interno (Lightbox) con Zoom -->
+<div class="lightbox-backdrop" id="lightboxModal" onclick="handleLightboxBackdropClick(event)">
+  <div class="lightbox-header">
+    <div class="lightbox-title-wrap">
+      <div class="lightbox-title" id="lbTitle">Vista previa</div>
+      <div class="lightbox-sub" id="lbSource">Origen</div>
+    </div>
+    <div class="lightbox-actions">
+      <div class="zoom-controls" id="lbZoomControls">
+        <button type="button" class="btn-lb" onclick="adjustZoom(-0.25)" title="Alejar (-)">➖</button>
+        <span class="zoom-level-label" id="lbZoomLabel">100%</span>
+        <button type="button" class="btn-lb" onclick="adjustZoom(0.25)" title="Acercar (+)">➕</button>
+        <button type="button" class="btn-lb" onclick="resetZoom()" title="Restablecer tamaño (100%)">1:1</button>
+      </div>
+      <a class="btn-lb" id="lbExternalLink" href="#" target="_blank" rel="noopener noreferrer">Abrir original ↗</a>
+      <button type="button" class="btn-lb btn-lb-close" onclick="closeLightbox()">✕ Cerrar</button>
+    </div>
+  </div>
+  <div class="lightbox-body" id="lbBody"></div>
+</div>
+
+<!-- Modal Adjuntar URL -->
+<div class="modal-backdrop" id="attachModal">
+  <div class="modal">
+    <h3>Adjuntar Imagen o Documento por URL</h3>
+    <p style="font-size:12px; color:#667781; margin-bottom:12px;">
+      Solo se permiten enlaces <b>http://</b> o <b>https://</b> de imágenes o documentos alojados en la <b>Web, Google Drive o Dropbox</b> (no se suben archivos locales).
+    </p>
+    <div class="form-group">
+      <label>Tipo de archivo</label>
+      <select id="attachType">
+        <option value="image">Imagen (JPG, PNG, WEBP, GIF, Drive, Dropbox)</option>
+        <option value="doc">Documento (PDF, Word, Excel, Drive, Dropbox, Web)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Enlace / URL del archivo *</label>
+      <input type="url" id="attachUrl" placeholder="https://drive.google.com/... o https://www.dropbox.com/...">
+    </div>
+    <div class="form-group">
+      <label>Título o descripción del documento (opcional)</label>
+      <input type="text" id="attachTitle" placeholder="Ej. Cotización PDF / Comprobante de pago">
+    </div>
+    <div class="error-text" id="attachError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModals()">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmAttachment()">Adjuntar al mensaje</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nuevo Chat -->
+<div class="modal-backdrop" id="newChatModal">
+  <div class="modal">
+    <h3>Nuevo Contacto / Chat</h3>
+    <div class="form-group">
+      <label>Nombre del Cliente o Empresa</label>
+      <input type="text" id="newChatName" placeholder="Ej. Juan Pérez">
+    </div>
+    <div class="form-group">
+      <label>Teléfono o Referencia</label>
+      <input type="text" id="newChatPhone" placeholder="Ej. +52 33 1234 5678">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModals()">Cancelar</button>
+      <button class="btn btn-primary" onclick="createChat()">Crear Chat</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Configuración PHP -->
+<div class="modal-backdrop" id="configModal">
+  <div class="modal">
+    <h3>Conexión con Servidor Hosting (PHP)</h3>
+    <p style="font-size:12px; color:#667781; margin-bottom:12px;">
+      Si subes este archivo a tu hosting junto con <b>respaldo.php</b>, deja la URL relativa. Si lo usas desde <b>GitHub Pages</b>, escribe la URL completa de tu servidor PHP.
+    </p>
+    <div class="form-group">
+      <label>URL de respaldo.php</label>
+      <input type="text" id="phpEndpointInput" placeholder="respaldo.php o http://iptvflixhd.atwebpages.com/wchat/respaldo.php">
+    </div>
+    <div class="form-group">
+      <label>Clave de Seguridad (debe coincidir con respaldo.php)</label>
+      <input type="password" id="phpTokenInput" placeholder="MI_ACCESO_SECRETO_2026">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModals()">Cerrar</button>
+      <button class="btn btn-green" onclick="syncFromServer()">Cargar de PHP</button>
+      <button class="btn btn-primary" onclick="savePhpConfig()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'wa_empresa_chats_v2';
+  const CONFIG_KEY = 'wa_empresa_php_cfg_v1';
+
+  let chats = [];
+  let activeChatId = null;
+  let pendingAttachment = null;
+  let phpConfig = {
+    endpoint: 'respaldo.php',
+    token: 'MI_CLAVE_SECRETA_2026'
+  };
+
+  /* Estado de Zoom y Pan en el Visor */
+  let zoomState = {
+    scale: 1,
+    panX: 0,
+    panY: 0,
+    isDragging: false,
+    startX: 0,
+    startY: 0,
+    moved: false,
+    imgEl: null
+  };
+
+  function init() {
+    const savedCfg = localStorage.getItem(CONFIG_KEY);
+    if (savedCfg) {
+      try { phpConfig = JSON.parse(savedCfg); } catch (e) {}
+    }
+
+    const savedChats = localStorage.getItem(STORAGE_KEY);
+    if (savedChats) {
+      try { chats = JSON.parse(savedChats); } catch (e) { chats = []; }
+    }
+
+    if (!chats || chats.length === 0) {
+      chats = [
+        {
+          id: 'chat_' + Date.now(),
+          name: 'Cliente de Ejemplo',
+          phone: '+52 33 0000 0000',
+          messages: [
+            { id: 1, type: 'in', text: 'Hola, me gustaría solicitar información de sus servicios.', time: getCurrentTime() },
+            { id: 2, type: 'out', text: '¡Hola! Con gusto te atendemos. Puedes enviarnos enlaces de tus documentos o imágenes por aquí y verlos con zoom sin salir del chat.', time: getCurrentTime() }
+          ]
+        }
+      ];
+      saveLocal();
+    }
+
+    renderChatList();
+    if (window.location.protocol.startsWith('http')) {
+      syncFromServer(true);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lbOpen = document.getElementById('lightboxModal').classList.contains('open');
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeModals();
+      } else if (lbOpen && zoomState.imgEl) {
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          adjustZoom(0.25);
+        } else if (e.key === '-') {
+          e.preventDefault();
+          adjustZoom(-0.25);
+        } else if (e.key === '0') {
+          e.preventDefault();
+          resetZoom();
+        }
+      }
+    });
+  }
+
+  function getCurrentTime() {
+    const now = new Date();
+    return now.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit' }) + ' ' +
+           now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function saveLocal() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+  }
+
+  /* Validación y normalización de URLs de Web, Google Drive y Dropbox + URL de visor interno */
+  function validateAndNormalizeUrl(rawUrl, kind) {
+    let urlObj;
+    try {
+      urlObj = new URL(rawUrl.trim());
+    } catch (e) {
+      return { valid: false, error: 'Ingresa una URL válida que empiece con https:// o http://' };
+    }
+
+    if (urlObj.protocol !== 'http:' && urlObj.protocol !== 'https:') {
+      return { valid: false, error: 'Solo se permiten enlaces web (http:// o https://). No se permiten rutas locales.' };
+    }
+
+    const host = urlObj.hostname.toLowerCase();
+    const path = urlObj.pathname.toLowerCase();
+    let sourceLabel = 'Enlace Web';
+    let directImageUrl = urlObj.href;
+    let embedUrl = urlObj.href;
+    let canEmbed = true;
+    let openUrl = urlObj.href;
+
+    // 1. Google Drive / Google Docs
+    if (host.includes('drive.google.com') || host.includes('docs.google.com')) {
+      sourceLabel = 'Google Drive';
+      const fileIdMatch = urlObj.href.match(/\/d\/([a-zA-Z0-9_-]+)/) || urlObj.href.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+
+      if (fileIdMatch && fileIdMatch[1]) {
+        const fileId = fileIdMatch[1];
+        directImageUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+        if (host.includes('docs.google.com')) {
+          embedUrl = urlObj.href.replace(/\/(edit|view|copy).*$/, '/preview');
+          if (!embedUrl.includes('/preview')) {
+            embedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+          }
+        } else {
+          embedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+        }
+        canEmbed = true;
+      } else {
+        canEmbed = false;
+      }
+
+      return {
+        valid: true,
+        kind,
+        url: openUrl,
+        previewUrl: directImageUrl,
+        embedUrl: embedUrl,
+        canEmbed: canEmbed,
+        source: sourceLabel
+      };
+    }
+
+    // 2. Dropbox
+    if (host.includes('dropbox.com') || host.includes('dropboxusercontent.com')) {
+      sourceLabel = 'Dropbox';
+      const rawDropbox = new URL(urlObj.href);
+      rawDropbox.searchParams.delete('dl');
+      rawDropbox.searchParams.set('raw', '1');
+      directImageUrl = rawDropbox.href;
+
+      if (kind === 'image') {
+        embedUrl = directImageUrl;
+        canEmbed = true;
+      } else {
+        embedUrl = `https://docs.google.com/gview?url=${encodeURIComponent(directImageUrl)}&embedded=true`;
+        canEmbed = true;
+      }
+
+      return {
+        valid: true,
+        kind,
+        url: openUrl,
+        previewUrl: directImageUrl,
+        embedUrl: embedUrl,
+        canEmbed: canEmbed,
+        source: sourceLabel
+      };
+    }
+
+    // 3. Web general
+    const imageExts = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.bmp', '.avif'];
+    const docExts = ['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt', '.csv', '.odt', '.ods', '.rtf'];
+
+    if (kind === 'image') {
+      const isImgExt = imageExts.some(ext => path.endsWith(ext));
+      if (!isImgExt) {
+        return {
+          valid: false,
+          error: 'Para imágenes web usa un enlace directo (.jpg, .png, .webp, .gif) o un enlace compartido de Google Drive / Dropbox.'
+        };
+      }
+      return {
+        valid: true,
+        kind: 'image',
+        url: openUrl,
+        previewUrl: openUrl,
+        embedUrl: openUrl,
+        canEmbed: true,
+        source: 'Imagen Web'
+      };
+    } else {
+      const isDocExt = docExts.some(ext => path.endsWith(ext));
+      if (!isDocExt) {
+        return {
+          valid: false,
+          error: 'Para documentos web usa un enlace directo (.pdf, .docx, .xlsx, .pptx, .csv, .txt) o un enlace de Google Drive / Dropbox.'
+        };
+      }
+
+      if (path.endsWith('.pdf') || path.endsWith('.txt')) {
+        embedUrl = openUrl;
+      } else {
+        embedUrl = `https://docs.google.com/gview?url=${encodeURIComponent(openUrl)}&embedded=true`;
+      }
+
+      return {
+        valid: true,
+        kind: 'doc',
+        url: openUrl,
+        previewUrl: openUrl,
+        embedUrl: embedUrl,
+        canEmbed: true,
+        source: 'Documento Web'
+      };
+    }
+  }
+
+  /* Funciones de Zoom y Arrastrar Imagen en el Lightbox */
+  function updateImageTransform() {
+    if (!zoomState.imgEl) return;
+    if (zoomState.scale <= 1) {
+      zoomState.scale = 1;
+      zoomState.panX = 0;
+      zoomState.panY = 0;
+      zoomState.imgEl.classList.remove('zoomed');
+    } else {
+      zoomState.imgEl.classList.add('zoomed');
+    }
+    zoomState.imgEl.style.transform = `translate(${zoomState.panX}px, ${zoomState.panY}px) scale(${zoomState.scale})`;
+    document.getElementById('lbZoomLabel').textContent = Math.round(zoomState.scale * 100) + '%';
+  }
+
+  function adjustZoom(delta) {
+    if (!zoomState.imgEl) return;
+    const nextScale = Math.min(5, Math.max(1, +(zoomState.scale + delta).toFixed(2)));
+    zoomState.scale = nextScale;
+    updateImageTransform();
+  }
+
+  function resetZoom() {
+    zoomState.scale = 1;
+    zoomState.panX = 0;
+    zoomState.panY = 0;
+    updateImageTransform();
+  }
+
+  function attachZoomListeners(stageEl, imgEl) {
+    zoomState.imgEl = imgEl;
+    resetZoom();
+
+    // Rueda del ratón para acercar / alejar
+    stageEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      adjustZoom(delta);
+    }, { passive: false });
+
+    // Doble clic en la imagen para alternar entre 100% y 200%
+    imgEl.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      if (zoomState.scale > 1) {
+        resetZoom();
+      } else {
+        zoomState.scale = 2;
+        updateImageTransform();
+      }
+    });
+
+    // Clic simple si está en 100% hace zoom rápido, si se arrastró no cierra
+    imgEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (zoomState.moved) {
+        zoomState.moved = false;
+        return;
+      }
+      if (zoomState.scale === 1) {
+        zoomState.scale = 1.75;
+        updateImageTransform();
+      }
+    });
+
+    // Arrastrar (Pan) con ratón cuando hay zoom
+    imgEl.addEventListener('mousedown', (e) => {
+      if (zoomState.scale <= 1) return;
+      e.preventDefault();
+      zoomState.isDragging = true;
+      zoomState.moved = false;
+      zoomState.startX = e.clientX - zoomState.panX;
+      zoomState.startY = e.clientY - zoomState.panY;
+      imgEl.classList.add('dragging');
+    });
+
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    window.addEventListener('mouseup', handleWindowMouseUp);
+
+    // Soporte táctil (arrastrar en móvil/tablet con zoom y pellizco básico)
+    let initialPinchDist = null;
+    let initialPinchScale = 1;
+
+    stageEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialPinchScale = zoomState.scale;
+      } else if (e.touches.length === 1 && zoomState.scale > 1) {
+        zoomState.isDragging = true;
+        zoomState.startX = e.touches[0].clientX - zoomState.panX;
+        zoomState.startY = e.touches[0].clientY - zoomState.panY;
+      }
+    }, { passive: true });
+
+    stageEl.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDist) {
+        e.preventDefault();
+        const currentDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const ratio = currentDist / initialPinchDist;
+        zoomState.scale = Math.min(5, Math.max(1, +(initialPinchScale * ratio).toFixed(2)));
+        updateImageTransform();
+      } else if (e.touches.length === 1 && zoomState.isDragging && zoomState.scale > 1) {
+        e.preventDefault();
+        zoomState.panX = e.touches[0].clientX - zoomState.startX;
+        zoomState.panY = e.touches[0].clientY - zoomState.startY;
+        updateImageTransform();
+      }
+    }, { passive: false });
+
+    stageEl.addEventListener('touchend', () => {
+      zoomState.isDragging = false;
+      initialPinchDist = null;
+    });
+  }
+
+  function handleWindowMouseMove(e) {
+    if (!zoomState.isDragging || !zoomState.imgEl) return;
+    zoomState.moved = true;
+    zoomState.panX = e.clientX - zoomState.startX;
+    zoomState.panY = e.clientY - zoomState.startY;
+    updateImageTransform();
+  }
+
+  function handleWindowMouseUp() {
+    if (!zoomState.isDragging) return;
+    zoomState.isDragging = false;
+    if (zoomState.imgEl) zoomState.imgEl.classList.remove('dragging');
+  }
+
+  /* Visor Interno (Lightbox) */
+  function openLightbox(att) {
+    if (!att || !att.url) return;
+
+    const check = validateAndNormalizeUrl(att.url, att.kind || 'doc');
+    const lbModal = document.getElementById('lightboxModal');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbSource = document.getElementById('lbSource');
+    const lbExternal = document.getElementById('lbExternalLink');
+    const lbBody = document.getElementById('lbBody');
+    const zoomControls = document.getElementById('lbZoomControls');
+
+    lbTitle.textContent = att.title || (att.kind === 'image' ? 'Imagen adjunta' : 'Documento adjunto');
+    lbSource.textContent = (att.source || check.source || 'Enlace') + ' • Vista previa interna';
+    lbExternal.href = att.url;
+    lbBody.innerHTML = '';
+    zoomControls.classList.remove('active');
+    zoomState.imgEl = null;
+
+    if (!check.valid || check.canEmbed === false) {
+      lbBody.innerHTML = `
+        <div class="lightbox-fallback">
+          <h4>Vista previa interna no disponible para este enlace</h4>
+          <p>Este enlace (por ejemplo una carpeta de Drive o un dominio sin vista previa directa) no permite incrustarse aquí, pero puedes abrirlo de forma segura en su fuente original.</p>
+          <a class="btn btn-primary" href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer">Abrir en origen ↗</a>
+        </div>
+      `;
+      lbModal.classList.add('open');
+      return;
+    }
+
+    if (att.kind === 'image') {
+      const stage = document.createElement('div');
+      stage.className = 'lightbox-img-stage';
+      stage.onclick = (e) => {
+        if (e.target === stage) closeLightbox();
+      };
+
+      const img = document.createElement('img');
+      img.src = att.previewUrl || check.previewUrl || att.url;
+      img.alt = att.title || 'Imagen';
+      img.draggable = false;
+
+      img.onload = function() {
+        zoomControls.classList.add('active');
+        attachZoomListeners(stage, img);
+      };
+
+      img.onerror = function() {
+        zoomControls.classList.remove('active');
+        if (check.embedUrl && check.embedUrl !== img.src) {
+          lbBody.innerHTML = `<iframe src="${escapeHtml(check.embedUrl)}" allow="autoplay"></iframe>`;
+        } else {
+          lbBody.innerHTML = `
+            <div class="lightbox-fallback">
+              <h4>No se pudo cargar la imagen directamente</h4>
+              <p>El servidor de origen o los permisos del enlace bloquean la carga directa.</p>
+              <a class="btn btn-primary" href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer">Abrir imagen original ↗</a>
+            </div>
+          `;
+        }
+      };
+
+      stage.appendChild(img);
+      lbBody.appendChild(stage);
+    } else {
+      const targetEmbed = att.embedUrl || check.embedUrl || att.url;
+      const iframe = document.createElement('iframe');
+      iframe.src = targetEmbed;
+      iframe.setAttribute('allow', 'autoplay');
+      iframe.setAttribute('loading', 'lazy');
+      lbBody.appendChild(iframe);
+    }
+
+    lbModal.classList.add('open');
+  }
+
+  function closeLightbox() {
+    const lbModal = document.getElementById('lightboxModal');
+    lbModal.classList.remove('open');
+    document.getElementById('lbBody').innerHTML = '';
+    document.getElementById('lbZoomControls').classList.remove('active');
+    zoomState.imgEl = null;
+    zoomState.isDragging = false;
+    window.removeEventListener('mousemove', handleWindowMouseMove);
+    window.removeEventListener('mouseup', handleWindowMouseUp);
+  }
+
+  function handleLightboxBackdropClick(e) {
+    if (e.target.id === 'lightboxModal' || e.target.id === 'lbBody') {
+      closeLightbox();
+    }
+  }
+
+  function openAttachModal() {
+    document.getElementById('attachUrl').value = '';
+    document.getElementById('attachTitle').value = '';
+    document.getElementById('attachError').style.display = 'none';
+    document.getElementById('attachModal').classList.add('open');
+  }
+
+  function confirmAttachment() {
+    const kind = document.getElementById('attachType').value;
+    const rawUrl = document.getElementById('attachUrl').value.trim();
+    const title = document.getElementById('attachTitle').value.trim();
+    const errEl = document.getElementById('attachError');
+
+    if (!rawUrl) {
+      errEl.textContent = 'Por favor pega una URL.';
+      errEl.style.display = 'block';
+      return;
+    }
+
+    const result = validateAndNormalizeUrl(rawUrl, kind);
+    if (!result.valid) {
+      errEl.textContent = result.error;
+      errEl.style.display = 'block';
+      return;
+    }
+
+    pendingAttachment = {
+      kind: result.kind,
+      url: result.url,
+      previewUrl: result.previewUrl,
+      embedUrl: result.embedUrl,
+      canEmbed: result.canEmbed,
+      source: result.source,
+      title: title || (result.kind === 'image' ? 'Imagen adjunta' : 'Documento adjunto')
+    };
+
+    const bar = document.getElementById('attachmentPreviewBar');
+    const barText = document.getElementById('attachmentPreviewText');
+    barText.textContent = `📎 [${pendingAttachment.source}] ${pendingAttachment.title}`;
+    bar.classList.add('active');
+    closeModals();
+  }
+
+  function clearPendingAttachment() {
+    pendingAttachment = null;
+    document.getElementById('attachmentPreviewBar').classList.remove('active');
+  }
+
+  function renderChatList() {
+    const listEl = document.getElementById('chatList');
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    listEl.innerHTML = '';
+
+    const filtered = chats.filter(c =>
+      c.name.toLowerCase().includes(query) ||
+      (c.phone && c.phone.toLowerCase().includes(query))
+    );
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div style="padding:20px; text-align:center; color:#667781; font-size:13px;">No se encontraron chats</div>';
+      return;
+    }
+
+    filtered.forEach(chat => {
+      const lastMsg = chat.messages.length ? chat.messages[chat.messages.length - 1] : null;
+      const item = document.createElement('div');
+      item.className = 'chat-item' + (chat.id === activeChatId ? ' active' : '');
+      item.onclick = () => selectChat(chat.id);
+
+      let previewText = 'Sin mensajes aún';
+      if (lastMsg) {
+        if (lastMsg.text) {
+          previewText = lastMsg.text;
+        } else if (lastMsg.attachment) {
+          previewText = (lastMsg.attachment.kind === 'image' ? '🖼 ' : '📄 ') + lastMsg.attachment.title;
+        }
+      }
+
+      const initial = chat.name.charAt(0).toUpperCase();
+      item.innerHTML = `
+        <div class="avatar">${escapeHtml(initial)}</div>
+        <div class="chat-info">
+          <div class="chat-top">
+            <span class="chat-name">${escapeHtml(chat.name)}</span>
+            <span class="chat-time">${lastMsg ? escapeHtml(lastMsg.time) : ''}</span>
+          </div>
+          <div class="chat-preview">${escapeHtml(previewText)}</div>
+        </div>
+      `;
+      listEl.appendChild(item);
+    });
+  }
+
+  function selectChat(id) {
+    activeChatId = id;
+    const chat = chats.find(c => c.id === id);
+    if (!chat) return;
+
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('chatHeader').style.display = 'flex';
+    document.getElementById('messagesContainer').style.display = 'flex';
+    document.getElementById('composerForm').style.display = 'flex';
+
+    document.getElementById('activeAvatar').textContent = chat.name.charAt(0).toUpperCase();
+    document.getElementById('activeName').textContent = chat.name;
+    document.getElementById('activePhone').textContent = chat.phone || 'Sin teléfono';
+
+    document.getElementById('app').classList.add('chat-open');
+    renderChatList();
+    renderMessages();
+  }
+
+  function closeMobileChat() {
+    document.getElementById('app').classList.remove('chat-open');
+  }
+
+  function renderMessages() {
+    const container = document.getElementById('messagesContainer');
+    const chat = chats.find(c => c.id === activeChatId);
+    if (!chat) return;
+
+    container.innerHTML = '';
+    chat.messages.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (m.type === 'out' ? 'out' : 'in');
+      const label = m.type === 'out' ? 'Empresa' : chat.name;
+
+      const senderEl = document.createElement('div');
+      senderEl.className = 'msg-sender';
+      senderEl.textContent = label;
+      div.appendChild(senderEl);
+
+      if (m.attachment && m.attachment.url) {
+        const attWrap = document.createElement('div');
+        attWrap.className = 'msg-attachment';
+        const safePreview = m.attachment.previewUrl || m.attachment.url;
+        const safeTitle = m.attachment.title || 'Archivo adjunto';
+        const safeSource = m.attachment.source || 'Enlace';
+
+        if (m.attachment.kind === 'image') {
+          const img = document.createElement('img');
+          img.src = safePreview;
+          img.alt = safeTitle;
+          img.title = 'Clic para previsualizar con zoom';
+          img.onclick = () => openLightbox(m.attachment);
+
+          const fallbackCard = document.createElement('div');
+          fallbackCard.className = 'doc-card';
+          fallbackCard.style.display = 'none';
+          fallbackCard.onclick = () => openLightbox(m.attachment);
+          fallbackCard.innerHTML = `
+            <span class="doc-icon">🖼</span>
+            <div class="doc-info">
+              <div class="doc-title">${escapeHtml(safeTitle)}</div>
+              <div class="doc-source">${escapeHtml(safeSource)} • Clic para abrir visor</div>
+            </div>
+          `;
+
+          img.onerror = function() {
+            img.style.display = 'none';
+            fallbackCard.style.display = 'flex';
+          };
+
+          attWrap.appendChild(img);
+          attWrap.appendChild(fallbackCard);
+        } else {
+          const docCard = document.createElement('div');
+          docCard.className = 'doc-card';
+          docCard.title = 'Clic para previsualizar documento aquí mismo';
+          docCard.onclick = () => openLightbox(m.attachment);
+          docCard.innerHTML = `
+            <span class="doc-icon">📄</span>
+            <div class="doc-info">
+              <div class="doc-title">${escapeHtml(safeTitle)}</div>
+              <div class="doc-source">${escapeHtml(safeSource)} • Vista previa rápida</div>
+            </div>
+          `;
+          attWrap.appendChild(docCard);
+        }
+        div.appendChild(attWrap);
+      }
+
+      if (m.text) {
+        const textEl = document.createElement('div');
+        textEl.textContent = m.text;
+        div.appendChild(textEl);
+      }
+
+      const metaEl = document.createElement('div');
+      metaEl.className = 'msg-meta';
+      metaEl.textContent = m.time + (m.type === 'out' ? ' ✓✓' : '');
+      div.appendChild(metaEl);
+
+      container.appendChild(div);
+    });
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function sendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById('messageInput');
+    const role = document.getElementById('senderRole').value;
+    const text = input.value.trim();
+
+    if ((!text && !pendingAttachment) || !activeChatId) return;
+
+    const chat = chats.find(c => c.id === activeChatId);
+    if (!chat) return;
+
+    const msgObj = {
+      id: Date.now(),
+      type: role,
+      text: text,
+      time: getCurrentTime()
+    };
+
+    if (pendingAttachment) {
+      msgObj.attachment = { ...pendingAttachment };
+    }
+
+    chat.messages.push(msgObj);
+    chats = [chat, ...chats.filter(c => c.id !== activeChatId)];
+
+    input.value = '';
+    clearPendingAttachment();
+    saveLocal();
+    renderChatList();
+    renderMessages();
+    syncToServer();
+  }
+
+  function openNewChatModal() {
+    document.getElementById('newChatName').value = '';
+    document.getElementById('newChatPhone').value = '';
+    document.getElementById('newChatModal').classList.add('open');
+  }
+
+  function createChat() {
+    const name = document.getElementById('newChatName').value.trim();
+    const phone = document.getElementById('newChatPhone').value.trim();
+    if (!name) {
+      alert('Por favor ingresa un nombre.');
+      return;
+    }
+
+    const newChat = {
+      id: 'chat_' + Date.now(),
+      name: name,
+      phone: phone || 'Sin teléfono',
+      messages: []
+    };
+
+    chats.unshift(newChat);
+    saveLocal();
+    closeModals();
+    selectChat(newChat.id);
+    syncToServer();
+  }
+
+  function deleteActiveChat() {
+    if (!activeChatId) return;
+    if (!confirm('¿Eliminar esta conversación?')) return;
+
+    chats = chats.filter(c => c.id !== activeChatId);
+    activeChatId = null;
+    clearPendingAttachment();
+    saveLocal();
+    renderChatList();
+
+    document.getElementById('emptyState').style.display = 'flex';
+    document.getElementById('chatHeader').style.display = 'none';
+    document.getElementById('messagesContainer').style.display = 'none';
+    document.getElementById('composerForm').style.display = 'none';
+    document.getElementById('app').classList.remove('chat-open');
+    syncToServer();
+  }
+
+  /* Respaldo JSON Descargable y Carga en cualquier navegador */
+  function exportJSON() {
+    const payload = {
+      app: 'ChatEmpresa',
+      exportedAt: new Date().toISOString(),
+      chats: chats
+    };
+    const dataStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    const dateTag = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `respaldo_chat_${dateTag}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function triggerImportJSON() {
+    document.getElementById('jsonFileInput').click();
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const importedChats = Array.isArray(parsed) ? parsed : parsed.chats;
+
+        if (!Array.isArray(importedChats)) {
+          throw new Error('Formato JSON no válido.');
+        }
+
+        chats = importedChats;
+        activeChatId = null;
+        clearPendingAttachment();
+        saveLocal();
+        renderChatList();
+
+        document.getElementById('emptyState').style.display = 'flex';
+        document.getElementById('chatHeader').style.display = 'none';
+        document.getElementById('messagesContainer').style.display = 'none';
+        document.getElementById('composerForm').style.display = 'none';
+
+        alert('Respaldo JSON cargado correctamente (' + chats.length + ' chats).');
+        syncToServer();
+      } catch (err) {
+        alert('Error al leer el archivo JSON: ' + err.message);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  /* Sincronización con respaldo.php */
+  function openConfigModal() {
+    document.getElementById('phpEndpointInput').value = phpConfig.endpoint;
+    document.getElementById('phpTokenInput').value = phpConfig.token;
+    document.getElementById('configModal').classList.add('open');
+  }
+
+  function savePhpConfig() {
+    phpConfig.endpoint = document.getElementById('phpEndpointInput').value.trim() || 'respaldo.php';
+    phpConfig.token = document.getElementById('phpTokenInput').value.trim();
+    localStorage.setItem(CONFIG_KEY, JSON.stringify(phpConfig));
+    closeModals();
+    syncFromServer();
+  }
+
+  function setStatus(text) {
+    document.getElementById('syncStatus').textContent = text;
+  }
+
+  async function syncToServer() {
+    if (!phpConfig.endpoint) return;
+    try {
+      const res = await fetch(phpConfig.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'save',
+          token: phpConfig.token,
+          chats: chats
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status === 'ok') {
+          setStatus('Sincronizado PHP');
+          return;
+        }
+      }
+      setStatus('Solo Local');
+    } catch (e) {
+      setStatus('Modo Local / GitHub');
+    }
+  }
+
+  async function syncFromServer(silent = false) {
+    if (!phpConfig.endpoint) return;
+    try {
+      const res = await fetch(phpConfig.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'load',
+          token: phpConfig.token
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.chats)) {
+          if (data.chats.length > 0) {
+            chats = data.chats;
+            saveLocal();
+            renderChatList();
+          }
+          setStatus('Conectado a PHP');
+          if (!silent) alert('Datos cargados desde respaldo.php');
+          return;
+        }
+      }
+      if (!silent) alert('No se pudo conectar o clave incorrecta en respaldo.php');
+    } catch (e) {
+      setStatus('Modo Local / GitHub');
+      if (!silent) alert('Sin conexión a PHP. Funcionando en modo local/JSON.');
+    }
+  }
+
+  function closeModals() {
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  init();
+</script>
+</body>
+</html>
